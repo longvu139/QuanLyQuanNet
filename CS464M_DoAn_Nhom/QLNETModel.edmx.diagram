@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="27e72860333042d69f31f468dd3c733d" Name="Diagram1">
+        <EntityTypeShape EntityType="QuanLyQuanNetModel.LichSuNapTien" Width="1.5" PointX="3" PointY="4.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="QuanLyQuanNetModel.May" Width="1.5" PointX="3.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="QuanLyQuanNetModel.NhanVien" Width="1.5" PointX="3" PointY="6.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="QuanLyQuanNetModel.SuDungMay" Width="1.5" PointX="6" PointY="5.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="QuanLyQuanNetModel.TaiKhoan" Width="1.5" PointX="0.75" PointY="5.375" IsExpanded="true" />
+        <AssociationConnector Association="QuanLyQuanNetModel.FK__LichSuNap__MaTai__4316F928" ManuallyRouted="false" />
+        <AssociationConnector Association="QuanLyQuanNetModel.FK__SuDungMay__MaMay__3C69FB99" ManuallyRouted="false" />
+        <AssociationConnector Association="QuanLyQuanNetModel.FK__NhanVien__MaTaiK__403A8C7D" ManuallyRouted="false" />
+        <AssociationConnector Association="QuanLyQuanNetModel.FK__SuDungMay__MaTai__3D5E1FD2" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

@@ -1,0 +1,347 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="QuanLyQuanNetModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="LichSuNapTien">
+          <Key>
+            <PropertyRef Name="MaNapTien" />
+          </Key>
+          <Property Name="MaNapTien" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MaTaiKhoan" Type="int" />
+          <Property Name="GioNap" Type="datetime" Nullable="false" />
+          <Property Name="SoTien" Type="decimal" Precision="10" Scale="2" Nullable="false" />
+        </EntityType>
+        <EntityType Name="May">
+          <Key>
+            <PropertyRef Name="MaMay" />
+          </Key>
+          <Property Name="MaMay" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="TenMay" Type="nvarchar" MaxLength="50" />
+          <Property Name="TrangThai" Type="nvarchar" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="NhanVien">
+          <Key>
+            <PropertyRef Name="MaNhanVien" />
+          </Key>
+          <Property Name="MaNhanVien" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MaTaiKhoan" Type="int" />
+          <Property Name="TenNhanVien" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="SoDienThoai" Type="varchar" MaxLength="20" />
+          <Property Name="CaLamViec" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="ViTriCongViec" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="SuDungMay">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MaMay" Type="varchar" MaxLength="10" />
+          <Property Name="MaTaiKhoan" Type="int" />
+          <Property Name="GioBatDau" Type="datetime" />
+          <Property Name="GioKetThuc" Type="datetime" />
+          <Property Name="SoGioDaDung" Type="numeric" Precision="17" Scale="6" StoreGeneratedPattern="Computed" />
+          <Property Name="TienTru" Type="decimal" Precision="10" Scale="2" />
+        </EntityType>
+        <EntityType Name="TaiKhoan">
+          <Key>
+            <PropertyRef Name="MaTaiKhoan" />
+          </Key>
+          <Property Name="MaTaiKhoan" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TenTaiKhoan" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="MatKhau" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="SoTien" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="LoaiTaiKhoan" Type="nvarchar" MaxLength="20" Nullable="false" />
+        </EntityType>
+        <Association Name="FK__LichSuNap__MaTai__4316F928">
+          <End Role="TaiKhoan" Type="Self.TaiKhoan" Multiplicity="0..1" />
+          <End Role="LichSuNapTien" Type="Self.LichSuNapTien" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TaiKhoan">
+              <PropertyRef Name="MaTaiKhoan" />
+            </Principal>
+            <Dependent Role="LichSuNapTien">
+              <PropertyRef Name="MaTaiKhoan" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__NhanVien__MaTaiK__403A8C7D">
+          <End Role="TaiKhoan" Type="Self.TaiKhoan" Multiplicity="0..1" />
+          <End Role="NhanVien" Type="Self.NhanVien" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TaiKhoan">
+              <PropertyRef Name="MaTaiKhoan" />
+            </Principal>
+            <Dependent Role="NhanVien">
+              <PropertyRef Name="MaTaiKhoan" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__SuDungMay__MaMay__3C69FB99">
+          <End Role="May" Type="Self.May" Multiplicity="0..1" />
+          <End Role="SuDungMay" Type="Self.SuDungMay" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="May">
+              <PropertyRef Name="MaMay" />
+            </Principal>
+            <Dependent Role="SuDungMay">
+              <PropertyRef Name="MaMay" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__SuDungMay__MaTai__3D5E1FD2">
+          <End Role="TaiKhoan" Type="Self.TaiKhoan" Multiplicity="0..1" />
+          <End Role="SuDungMay" Type="Self.SuDungMay" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TaiKhoan">
+              <PropertyRef Name="MaTaiKhoan" />
+            </Principal>
+            <Dependent Role="SuDungMay">
+              <PropertyRef Name="MaTaiKhoan" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="QuanLyQuanNetModelStoreContainer">
+          <EntitySet Name="LichSuNapTien" EntityType="Self.LichSuNapTien" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="May" EntityType="Self.May" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="NhanVien" EntityType="Self.NhanVien" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SuDungMay" EntityType="Self.SuDungMay" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TaiKhoan" EntityType="Self.TaiKhoan" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__LichSuNap__MaTai__4316F928" Association="Self.FK__LichSuNap__MaTai__4316F928">
+            <End Role="TaiKhoan" EntitySet="TaiKhoan" />
+            <End Role="LichSuNapTien" EntitySet="LichSuNapTien" />
+          </AssociationSet>
+          <AssociationSet Name="FK__NhanVien__MaTaiK__403A8C7D" Association="Self.FK__NhanVien__MaTaiK__403A8C7D">
+            <End Role="TaiKhoan" EntitySet="TaiKhoan" />
+            <End Role="NhanVien" EntitySet="NhanVien" />
+          </AssociationSet>
+          <AssociationSet Name="FK__SuDungMay__MaMay__3C69FB99" Association="Self.FK__SuDungMay__MaMay__3C69FB99">
+            <End Role="May" EntitySet="May" />
+            <End Role="SuDungMay" EntitySet="SuDungMay" />
+          </AssociationSet>
+          <AssociationSet Name="FK__SuDungMay__MaTai__3D5E1FD2" Association="Self.FK__SuDungMay__MaTai__3D5E1FD2">
+            <End Role="TaiKhoan" EntitySet="TaiKhoan" />
+            <End Role="SuDungMay" EntitySet="SuDungMay" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="QuanLyQuanNetModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="LichSuNapTien">
+          <Key>
+            <PropertyRef Name="MaNapTien" />
+          </Key>
+          <Property Name="MaNapTien" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MaTaiKhoan" Type="Int32" />
+          <Property Name="GioNap" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="SoTien" Type="Decimal" Precision="10" Scale="2" Nullable="false" />
+          <NavigationProperty Name="TaiKhoan" Relationship="Self.FK__LichSuNap__MaTai__4316F928" FromRole="LichSuNapTien" ToRole="TaiKhoan" />
+        </EntityType>
+        <EntityType Name="May">
+          <Key>
+            <PropertyRef Name="MaMay" />
+          </Key>
+          <Property Name="MaMay" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="TenMay" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="TrangThai" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="SuDungMay" Relationship="Self.FK__SuDungMay__MaMay__3C69FB99" FromRole="May" ToRole="SuDungMay" />
+        </EntityType>
+        <EntityType Name="NhanVien">
+          <Key>
+            <PropertyRef Name="MaNhanVien" />
+          </Key>
+          <Property Name="MaNhanVien" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MaTaiKhoan" Type="Int32" />
+          <Property Name="TenNhanVien" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="SoDienThoai" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="CaLamViec" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ViTriCongViec" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="TaiKhoan" Relationship="Self.FK__NhanVien__MaTaiK__403A8C7D" FromRole="NhanVien" ToRole="TaiKhoan" />
+        </EntityType>
+        <EntityType Name="SuDungMay">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MaMay" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="MaTaiKhoan" Type="Int32" />
+          <Property Name="GioBatDau" Type="DateTime" Precision="3" />
+          <Property Name="GioKetThuc" Type="DateTime" Precision="3" />
+          <Property Name="SoGioDaDung" Type="Decimal" Precision="17" Scale="6" annotation:StoreGeneratedPattern="Computed" />
+          <Property Name="TienTru" Type="Decimal" Precision="10" Scale="2" />
+          <NavigationProperty Name="May" Relationship="Self.FK__SuDungMay__MaMay__3C69FB99" FromRole="SuDungMay" ToRole="May" />
+          <NavigationProperty Name="TaiKhoan" Relationship="Self.FK__SuDungMay__MaTai__3D5E1FD2" FromRole="SuDungMay" ToRole="TaiKhoan" />
+        </EntityType>
+        <EntityType Name="TaiKhoan">
+          <Key>
+            <PropertyRef Name="MaTaiKhoan" />
+          </Key>
+          <Property Name="MaTaiKhoan" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TenTaiKhoan" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="MatKhau" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="SoTien" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="LoaiTaiKhoan" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="LichSuNapTien" Relationship="Self.FK__LichSuNap__MaTai__4316F928" FromRole="TaiKhoan" ToRole="LichSuNapTien" />
+          <NavigationProperty Name="NhanVien" Relationship="Self.FK__NhanVien__MaTaiK__403A8C7D" FromRole="TaiKhoan" ToRole="NhanVien" />
+          <NavigationProperty Name="SuDungMay" Relationship="Self.FK__SuDungMay__MaTai__3D5E1FD2" FromRole="TaiKhoan" ToRole="SuDungMay" />
+        </EntityType>
+        <Association Name="FK__LichSuNap__MaTai__4316F928">
+          <End Role="TaiKhoan" Type="Self.TaiKhoan" Multiplicity="0..1" />
+          <End Role="LichSuNapTien" Type="Self.LichSuNapTien" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TaiKhoan">
+              <PropertyRef Name="MaTaiKhoan" />
+            </Principal>
+            <Dependent Role="LichSuNapTien">
+              <PropertyRef Name="MaTaiKhoan" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__SuDungMay__MaMay__3C69FB99">
+          <End Role="May" Type="Self.May" Multiplicity="0..1" />
+          <End Role="SuDungMay" Type="Self.SuDungMay" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="May">
+              <PropertyRef Name="MaMay" />
+            </Principal>
+            <Dependent Role="SuDungMay">
+              <PropertyRef Name="MaMay" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__NhanVien__MaTaiK__403A8C7D">
+          <End Role="TaiKhoan" Type="Self.TaiKhoan" Multiplicity="0..1" />
+          <End Role="NhanVien" Type="Self.NhanVien" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TaiKhoan">
+              <PropertyRef Name="MaTaiKhoan" />
+            </Principal>
+            <Dependent Role="NhanVien">
+              <PropertyRef Name="MaTaiKhoan" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__SuDungMay__MaTai__3D5E1FD2">
+          <End Role="TaiKhoan" Type="Self.TaiKhoan" Multiplicity="0..1" />
+          <End Role="SuDungMay" Type="Self.SuDungMay" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TaiKhoan">
+              <PropertyRef Name="MaTaiKhoan" />
+            </Principal>
+            <Dependent Role="SuDungMay">
+              <PropertyRef Name="MaTaiKhoan" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="QuanLyQuanNetEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="LichSuNapTien" EntityType="Self.LichSuNapTien" />
+          <EntitySet Name="May" EntityType="Self.May" />
+          <EntitySet Name="NhanVien" EntityType="Self.NhanVien" />
+          <EntitySet Name="SuDungMay" EntityType="Self.SuDungMay" />
+          <EntitySet Name="TaiKhoan" EntityType="Self.TaiKhoan" />
+          <AssociationSet Name="FK__LichSuNap__MaTai__4316F928" Association="Self.FK__LichSuNap__MaTai__4316F928">
+            <End Role="TaiKhoan" EntitySet="TaiKhoan" />
+            <End Role="LichSuNapTien" EntitySet="LichSuNapTien" />
+          </AssociationSet>
+          <AssociationSet Name="FK__SuDungMay__MaMay__3C69FB99" Association="Self.FK__SuDungMay__MaMay__3C69FB99">
+            <End Role="May" EntitySet="May" />
+            <End Role="SuDungMay" EntitySet="SuDungMay" />
+          </AssociationSet>
+          <AssociationSet Name="FK__NhanVien__MaTaiK__403A8C7D" Association="Self.FK__NhanVien__MaTaiK__403A8C7D">
+            <End Role="TaiKhoan" EntitySet="TaiKhoan" />
+            <End Role="NhanVien" EntitySet="NhanVien" />
+          </AssociationSet>
+          <AssociationSet Name="FK__SuDungMay__MaTai__3D5E1FD2" Association="Self.FK__SuDungMay__MaTai__3D5E1FD2">
+            <End Role="TaiKhoan" EntitySet="TaiKhoan" />
+            <End Role="SuDungMay" EntitySet="SuDungMay" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="QuanLyQuanNetModelStoreContainer" CdmEntityContainer="QuanLyQuanNetEntities">
+          <EntitySetMapping Name="LichSuNapTien">
+            <EntityTypeMapping TypeName="QuanLyQuanNetModel.LichSuNapTien">
+              <MappingFragment StoreEntitySet="LichSuNapTien">
+                <ScalarProperty Name="MaNapTien" ColumnName="MaNapTien" />
+                <ScalarProperty Name="MaTaiKhoan" ColumnName="MaTaiKhoan" />
+                <ScalarProperty Name="GioNap" ColumnName="GioNap" />
+                <ScalarProperty Name="SoTien" ColumnName="SoTien" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="May">
+            <EntityTypeMapping TypeName="QuanLyQuanNetModel.May">
+              <MappingFragment StoreEntitySet="May">
+                <ScalarProperty Name="MaMay" ColumnName="MaMay" />
+                <ScalarProperty Name="TenMay" ColumnName="TenMay" />
+                <ScalarProperty Name="TrangThai" ColumnName="TrangThai" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="NhanVien">
+            <EntityTypeMapping TypeName="QuanLyQuanNetModel.NhanVien">
+              <MappingFragment StoreEntitySet="NhanVien">
+                <ScalarProperty Name="MaNhanVien" ColumnName="MaNhanVien" />
+                <ScalarProperty Name="MaTaiKhoan" ColumnName="MaTaiKhoan" />
+                <ScalarProperty Name="TenNhanVien" ColumnName="TenNhanVien" />
+                <ScalarProperty Name="SoDienThoai" ColumnName="SoDienThoai" />
+                <ScalarProperty Name="CaLamViec" ColumnName="CaLamViec" />
+                <ScalarProperty Name="ViTriCongViec" ColumnName="ViTriCongViec" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SuDungMay">
+            <EntityTypeMapping TypeName="QuanLyQuanNetModel.SuDungMay">
+              <MappingFragment StoreEntitySet="SuDungMay">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="MaMay" ColumnName="MaMay" />
+                <ScalarProperty Name="MaTaiKhoan" ColumnName="MaTaiKhoan" />
+                <ScalarProperty Name="GioBatDau" ColumnName="GioBatDau" />
+                <ScalarProperty Name="GioKetThuc" ColumnName="GioKetThuc" />
+                <ScalarProperty Name="SoGioDaDung" ColumnName="SoGioDaDung" />
+                <ScalarProperty Name="TienTru" ColumnName="TienTru" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TaiKhoan">
+            <EntityTypeMapping TypeName="QuanLyQuanNetModel.TaiKhoan">
+              <MappingFragment StoreEntitySet="TaiKhoan">
+                <ScalarProperty Name="MaTaiKhoan" ColumnName="MaTaiKhoan" />
+                <ScalarProperty Name="TenTaiKhoan" ColumnName="TenTaiKhoan" />
+                <ScalarProperty Name="MatKhau" ColumnName="MatKhau" />
+                <ScalarProperty Name="SoTien" ColumnName="SoTien" />
+                <ScalarProperty Name="LoaiTaiKhoan" ColumnName="LoaiTaiKhoan" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

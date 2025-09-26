@@ -1,0 +1,49 @@
+﻿<Window x:Class="CS464M_DoAn_Nhom.TaoTK"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:CS464M_DoAn_Nhom"
+        mc:Ignorable="d"
+        Title="CREATE ACCOUNT" Height="450" Width="718.736">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="auto"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="auto"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            
+        </Grid.RowDefinitions>
+        <Label Grid.Column="1" Grid.ColumnSpan="2" Grid.Row="0" Content="MVINE GAMING" HorizontalAlignment="Center" FontSize="30" FontFamily="Times New Roman" />
+        <GroupBox Grid.Column="1" Grid.ColumnSpan="2" Grid.Row="1" Grid.RowSpan="3" Margin="10" Header="Tạo tài khoản mới">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Label Grid.Column="0" Grid.Row="0" Content="Tên tài khoản:" Margin="10"/>
+                <Label Grid.Column="0" Grid.Row="1" Content="Mật khẩu:" Margin="10"/>
+                <Label Grid.Column="0" Grid.Row="2" Content="Số tiền nạp:" Margin="10"/>
+                <Button x:Name="btnThemMoi" Grid.ColumnSpan="2" Grid.Row="4" Content="Thêm mới" Width="100" Margin="10" Click="BtnThemMoi_Click"/>
+                <TextBox x:Name="txtTk" Grid.Column="1" Grid.Row="0" Margin="10"/>
+                <TextBox x:Name="txtMk" Grid.Column="1" Grid.Row="1" Margin="10"/>
+                <TextBox x:Name="txtTienNap" Grid.Column="1" Grid.Row="2" Margin="10"/>
+            </Grid>
+        </GroupBox>
+        <Grid Grid.Column="0" Width="50px"/>
+        <Grid Grid.Column="3" Width="50px"/>
+    </Grid>
+</Window>
